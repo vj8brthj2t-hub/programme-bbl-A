@@ -1,0 +1,141 @@
+vj8brthj2t-hub
+programme-bbl-A
+Repository navigation
+Code
+Issues
+Pull requests
+Actions
+Projects
+Wiki
+Security and quality
+Insights
+Settings
+Files
+programme-bbl-A
+/
+index.html
+in
+main
+
+Edit
+
+Preview
+Indent mode
+
+Spaces
+Indent size
+
+2
+Line wrap mode
+
+No wrap
+Editing index.html file contents
+674
+675
+676
+677
+678
+679
+680
+681
+682
+683
+684
+685
+686
+687
+688
+689
+690
+691
+692
+693
+694
+695
+696
+697
+698
+699
+700
+701
+702
+703
+704
+705
+706
+707
+708
+709
+710
+711
+712
+713
+714
+715
+716
+717
+718
+719
+720
+721
+722
+723
+724
+725
+726
+727
+text += ` Série ${idx + 1} : ${w} × ${r} ${status}\n`;
+});
+text += "\n";
+});
+
+navigator.clipboard.writeText(text.trim()).then(() => {
+showToast("Résumé copié ! Colle-le dans ton message.");
+});
+}
+
+function showToast(msg) {
+const toast = document.getElementById("toast");
+toast.textContent = msg;
+toast.classList.add("show");
+setTimeout(() => toast.classList.remove("show"), 2500);
+}
+
+let timerInterval = null;
+let remainingSeconds = 90;
+
+function updateTimerDisplay() {
+const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, "0");
+const secs = String(remainingSeconds % 60).padStart(2, "0");
+document.getElementById("timer-display").textContent = `${mins}:${secs}`;
+}
+
+function startTimer(seconds) {
+clearInterval(timerInterval);
+remainingSeconds = seconds;
+updateTimerDisplay();
+
+timerInterval = setInterval(() => {
+remainingSeconds--;
+updateTimerDisplay();
+if (remainingSeconds <= 0) {
+clearInterval(timerInterval);
+showToast("⏱ Fin du temps de repos !");
+if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+}
+}, 1000);
+}
+
+function stopTimer() {
+clearInterval(timerInterval);
+remainingSeconds = 90;
+updateTimerDisplay();
+}
+
+render();
+</script>
+</body>
+</html>
+
+
+Use Control + Shift + m to toggle the tab key moving focus. Alternatively, use esc then tab to move to the next interactive element on the page.
